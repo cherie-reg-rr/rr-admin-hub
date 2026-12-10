@@ -179,7 +179,7 @@ dialog::backdrop { background: rgba(17, 51, 102, .55); }
 .dlg-in h3 { margin: 22px 0 8px; font-size: 16px; }
 .dlg-in h2 { margin-bottom: 4px; }
 .dlg-top { display: flex; justify-content: space-between; align-items: center; }
-.topic-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 6px; align-items: center; }
+.topic-row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 6px; align-items: center; }
 .topic-add { display: flex; gap: 8px; margin-top: 8px; }
 .hint { color: var(--muted); font-size: 13.5px; }
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }

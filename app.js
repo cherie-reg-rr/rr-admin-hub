@@ -686,11 +686,12 @@
       <label>Name shown on the updates page <input data-f="manager" value="${esc(S.managerName)}"></label>
 
       <h3>Topics</h3>
-      <p class="hint">Used by both the "To Do" and "Update" pages. Renaming a topic updates every entry using it.</p>
+      <p class="hint">Used by both the "To Do" and "Update" pages. Renaming a topic updates every entry using it. Use the arrows to change the order topics appear in.</p>
       <div style="margin-top:8px">${S.topics.map((t, i) => {
         const n = topicUse(t);
         return `<div class="topic-row">
           <input data-f="topic-rename" data-i="${i}" value="${esc(t)}" aria-label="Topic name">
+          ${mvBtns('mv-topic', `data-i="${i}"`, i, S.topics.length)}
           <button class="btn-quiet danger" type="button" data-action="del-topic" data-i="${i}" ${n ? 'disabled' : ''} title="${n ? 'In use by ' + n + ' entries' : 'Delete topic'}">Delete</button>
         </div>`; }).join('')}</div>
       <div class="topic-add"><input id="newTopic" placeholder="New topic name" aria-label="New topic name"><button class="btn" type="button" data-action="add-topic">Add "Topic"</button></div>
@@ -800,6 +801,14 @@
       if (!v) return;
       if (S.topics.includes(v)) { toast('That topic already exists'); return; }
       S.topics.push(v); save(); renderSettings(); setStatus(syncState, syncMsg); $('#newTopic').focus();
+    },
+    'mv-topic'(d) {
+      const i = +d.i, j = i + +d.d;
+      if (j < 0 || j >= S.topics.length) return;
+      [S.topics[i], S.topics[j]] = [S.topics[j], S.topics[i]];
+      save(); renderSettings(); setStatus(syncState, syncMsg);
+      const b = $(`[data-action="mv-topic"][data-i="${j}"][data-d="${d.d}"]`);
+      if (b && !b.disabled) b.focus();
     },
     'del-topic'(d) { S.topics.splice(d.i, 1); save(); renderSettings(); setStatus(syncState, syncMsg); },
     'export'() { exportData(); },
